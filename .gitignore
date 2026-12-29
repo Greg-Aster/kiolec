@@ -1,0 +1,26 @@
+# Build outputs
+build/
+c/build/
+dist/
+node_modules/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Temporary / rendered outputs
+*.wav
+*.klc
+!fixtures/*.klc
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kiolec"
+version = "2.0.0"
+description = "Zero-dependency ctypes bindings for Kiolec (KLC2) melodic-formant speech protocol and synthesizer"
+readme = "../README.md"
+license = { text = "MIT" }
+authors = [{ name = "Gregory Aster" }]
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools]
+py-modules = ["kiolec"]

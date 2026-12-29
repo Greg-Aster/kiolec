@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiolec (KLC2) — Melodic-Formant Speech Protocol &amp; Synth Workbench</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">KLC2</div>
+        <div>
+          <h1>Kiolec Protocol &amp; Procedural Formant Workbench</h1>
+          <p class="subtitle">
+            12-byte wire header + bijective 6-bit subword packing · 16 kHz 2-oscillator + 2-biquad float32 synth (bit-accurate to C11)
+          </p>
+        </div>
+      </div>
+      <div class="telemetry-banner" id="byteComparisonBadge">
+        <span class="telemetry-dot"></span>
+        <span id="byteComparisonText">44 B KLC2 vs 68,480 B PCM — 1,556× smaller</span>
+      </div>
+    </header>
+
+    <section class="samples-bar" aria-label="Sample utterances">
+      <span class="samples-label">Quick Phrases:</span>
+      <button type="button" class="chip" data-sample="greeting">Companion Greeting</button>
+      <button type="button" class="chip" data-sample="curious">Curious Question</button>
+      <button type="button" class="chip" data-sample="acronyms">Case &amp; Acronyms</button>
+      <button type="button" class="chip" data-sample="unicode">UTF-8 &amp; Emoji</button>
+      <button type="button" class="chip" data-sample="inner">Inner Murmur</button>
+    </section>
+
+    <main class="workbench-grid">
+      <!-- PANEL 1: ENCODER & LIVE VOICE STUDIO -->
+      <section class="panel" aria-labelledby="studioHeading">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">PANEL 01 · TRANSMITTER &amp; SYNTH</span>
+            <h2 id="studioHeading">Encoder &amp; Live Voice Studio</h2>
+          </div>
+          <div class="capacity-pill" id="cellCapacityBadge">0 / 680 cells</div>
+        </div>
+
+        <div class="field-group">
+          <label for="studioText" class="field-label">
+            <span>UTF-8 Utterance Input</span>
+            <span class="field-hint" id="utf8ByteCount">0 UTF-8 bytes</span>
+          </label>
+          <textarea
+            id="studioText"
+            rows="3"
+            spellcheck="false"
+            placeholder="Type any UTF-8 text to encode into KLC2 and synthesize..."
+          >Hey there! How are you doing today?</textarea>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label for="voicePresetSelect" class="field-label">Voice Preset</label>
+            <select id="voicePresetSelect" class="select-input"></select>
+          </div>
+          <div class="field-group">
+            <label for="headerModeSelect" class="field-label">Wire Header Face Mode</label>
+            <select id="headerModeSelect" class="select-input">
+              <option value="pinned">Pin Face in KLC2 Header (Explicit)</option>
+              <option value="auto">Encode as Auto (0x00 — Receiver Follows Face)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">
+            <span>Face Expression &amp; Delivery Profile</span>
+            <label class="inline-toggle">
+              <input type="checkbox" id="autoPlayOnFace" checked />
+              <span>Audition on click</span>
+            </label>
+          </div>
+          <div class="face-grid" id="studioFaceGrid"></div>
+          <p class="profile-note" id="faceProfileDescription"></p>
+        </div>
+
+        <div class="sliders-grid">
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="tractSlider">Vocal Tract Personality</label>
+              <output id="tractReadout" class="mono-val">1.00× (Q6 64)</output>
+            </div>
+            <input type="range" id="tractSlider" min="51" max="80" step="1" value="64" />
+            <div class="slider-scale">
+              <span>0.80× Deep</span>
+              <span>1.00× Nominal</span>
+              <span>1.25× Compact</span>
+            </div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="pitchSlider">Root Pitch (MIDI Q2)</label>
+              <output id="pitchReadout" class="mono-val">C#4 · 277.2 Hz</output>
+            </div>
+            <input type="range" id="pitchSlider" min="0" max="160" step="1" value="100" />
+            <div class="slider-scale">
+              <span>C2 (65 Hz)</span>
+              <span>Bb3 (233 Hz)</span>
+              <span>E5 (659 Hz)</span>
+            </div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="tempoSlider">Tempo Scale (Q6)</label>
+              <output id="tempoReadout" class="mono-val">0.72× (Q6 46)</output>
+            </div>
+            <input type="range" id="tempoSlider" min="32" max="128" step="1" value="46" />
+            <div class="slider-scale">
+              <span>0.50× Slow</span>
+              <span>1.00× Nominal</span>
+              <span>2.00× Fast</span>
+            </div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="warmthSlider">Formant Warmth / F2 Tilt (Q7)</label>
+              <output id="warmthReadout" class="mono-val">54.7% (Q7 70)</output>
+            </div>
+            <input type="range" id="warmthSlider" min="0" max="128" step="1" value="70" />
+            <div class="slider-scale">
+              <span>0% Mellow</span>
+              <span>50% Balanced</span>
+              <span>100% Bright</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-box">
+          <div class="scope-header">
+            <span class="mono-tag">16 kHz WAVEFORM &amp; F1/F2 FORMANT OSCILLOSCOPE</span>
+            <span class="mono-val" id="studioDurationLabel">0 ms · 0 samples</span>
+          </div>
+          <canvas id="scopeCanvas" width="720" height="164"></canvas>
+        </div>
+
+        <div class="transport-bar">
+          <button type="button" id="playStudioBtn" class="btn btn-primary">▶ Play Web Audio</button>
+          <button type="button" id="stopAudioBtn" class="btn btn-ghost">■ Stop</button>
+          <button type="button" id="downloadWavBtn" class="btn btn-secondary">⬇ Download .wav</button>
+          <button type="button" id="downloadKlcBtn" class="btn btn-secondary">⬇ Download .klc</button>
+          <button type="button" id="sendToDecoderBtn" class="btn btn-ghost">⇄ Push to Decoder</button>
+        </div>
+
+        <div class="wire-outputs">
+          <div class="wire-row">
+            <div class="wire-row-head">
+              <span class="mono-tag">KLC2 HEX PAYLOAD</span>
+              <button type="button" class="copy-btn" data-copy="studioHexOut">Copy Hex</button>
+            </div>
+            <code id="studioHexOut" class="wire-code"></code>
+          </div>
+          <div class="wire-row">
+            <div class="wire-row-head">
+              <span class="mono-tag">RFC 4648 BASE64</span>
+              <button type="button" class="copy-btn" data-copy="studioBase64Out">Copy Base64</button>
+            </div>
+            <code id="studioBase64Out" class="wire-code"></code>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: LIVE HEX / BASE64 / .KLC PACKET DECODER -->
+      <section class="panel" aria-labelledby="decoderHeading">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">PANEL 02 · RECEIVER &amp; WIRE INSPECTOR</span>
+            <h2 id="decoderHeading">Live Hex / Base64 / <code>.klc</code> Packet Decoder</h2>
+          </div>
+          <div class="status-pill status-ok" id="decoderStatusBadge">VALID KLC2 v2</div>
+        </div>
+
+        <div class="dropzone" id="klcDropzone">
+          <div class="field-label">
+            <span>Paste KLC2 Hex or Base64 — or Drag &amp; Drop a <code>.klc</code> Binary File</span>
+            <label class="file-btn">
+              <span>Load .klc</span>
+              <input type="file" id="klcFileInput" accept=".klc,application/octet-stream" hidden />
+            </label>
+          </div>
+          <textarea
+            id="decoderInput"
+            rows="3"
+            spellcheck="false"
+            class="mono-textarea"
+            placeholder="Paste KLC2 hex (4b4c4332...) or base64 (S0xDMi...) here..."
+          ></textarea>
+          <div class="error-banner" id="decoderErrorBanner" hidden></div>
+        </div>
+
+        <div class="receiver-face-box">
+          <div class="field-label">
+            <span>Receiving Robot Live Face Audition (Tests Raw Packet Playback)</span>
+            <button type="button" id="unlockAutoBtn" class="tiny-link-btn" hidden>
+              Set byte[10] preset → Auto (0x00)
+            </button>
+          </div>
+          <div class="receiver-controls">
+            <select id="receiverFaceSelect" class="select-input"></select>
+            <button type="button" id="playDecodedBtn" class="btn btn-primary">▶ Play Packet</button>
+            <button type="button" id="downloadDecodedWavBtn" class="btn btn-secondary">⬇ .wav</button>
+          </div>
+          <p class="profile-note" id="receiverOverrideNote"></p>
+        </div>
+
+        <div class="decoded-text-card">
+          <div class="wire-row-head">
+            <span class="mono-tag">LOSSLESS DECODED UTF-8 TEXT</span>
+            <span class="mono-val" id="decodedStatsLabel">0 B KLC2 → 0 B UTF-8</span>
+          </div>
+          <pre id="decodedTextOut" class="decoded-text"></pre>
+        </div>
+
+        <div class="header-inspector">
+          <div class="wire-row-head">
+            <span class="mono-tag">12-BYTE WIRE HEADER BREAKDOWN (BYTES 0..11)</span>
+            <span class="mono-val" id="headerHexBytes"></span>
+          </div>
+          <div class="header-grid" id="headerBreakdownGrid"></div>
+        </div>
+
+        <div class="cells-section">
+          <div class="wire-row-head">
+            <span class="mono-tag">6-BIT SYMBOL CELLS &amp; COALESCED PROSODY FRAMES</span>
+            <span class="mono-val" id="cellCountSummary">0 cells</span>
+          </div>
+          <div class="table-scroll">
+            <table class="cells-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Cell</th>
+                  <th>R:C</th>
+                  <th>6-Bit Token / Escape</th>
+                  <th>Pitch</th>
+                  <th>Formant</th>
+                  <th>Dur + Pause</th>
+                  <th>Bend</th>
+                  <th>Flags</th>
+                </tr>
+              </thead>
+              <tbody id="cellsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Kiolec (<code>KLC2</code>) · MIT License · Copyright (c) 2026 Gregory Aster</span>
+      <span>Zero backend · Pure TypeScript IEEE-754 float32 DSP (`&lt;= 1 LSB` parity with embedded C11)</span>
+    </footer>
+  </div>
+
+  <script src="./bundle.js" defer></script>
+</body>
+</html>

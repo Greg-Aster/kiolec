@@ -1,0 +1,43 @@
+{
+  "name": "kiolec",
+  "version": "2.0.0",
+  "description": "KLC2 12-byte header + reversible 6-bit subword melodic-formant robotic speech protocol and procedural synthesizer",
+  "license": "MIT",
+  "author": "Gregory Aster",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "kiolec": "./dist/cli.js",
+    "kiolec-encode": "./dist/cli-encode.js",
+    "kiolec-decode": "./dist/cli-decode.js",
+    "kiolec-render": "./dist/cli-render.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "spec"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-demo.mjs",
+    "build:lib": "tsc -p tsconfig.json",
+    "build:demo": "node scripts/build-demo.mjs",
+    "test": "pnpm run build && node --test dist/test/*.spec.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
