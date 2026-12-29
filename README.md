@@ -2,6 +2,8 @@
 
 **12-byte wire header + bijective 6-bit subword melodic-formant speech protocol and procedural synthesizer.**
 
+**Live Interactive Browser Workbench:** [https://greg-aster.github.io/kiolec/](https://greg-aster.github.io/kiolec/) | **Protocol Spec:** [`spec/KLC2_SPEC.md`](./spec/KLC2_SPEC.md)
+
 Kiolec (`KLC2`) encodes arbitrary UTF-8 text and vocal expression metadata into compact binary packets (typically **20–55 bytes** per sentence—**600× to 1,600× smaller** than 16 kHz 16-bit mono PCM) that can be:
 1. **Decoded losslessly** back into the exact original UTF-8 text on any receiver.
 2. **Synthesized deterministically** into 16 kHz melodic-formant robotic speech in `< 0.2 ms` per utterance with **zero neural weights, zero external daemons, and zero heap allocation**.
