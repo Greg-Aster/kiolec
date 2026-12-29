@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">Kiolec (KLC2) Interactive Encoder, Formant Synthesizer, and Wire Decoder Studio</title>
+  <desc id="desc">Dark-mode preview card showing a real 18-byte KLC2 hex packet (12-byte header + 6-bit cells), F1/F2 formant trajectories, expressive face pills, and a button to launch the live Web Audio studio.</desc>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1322" />
+      <stop offset="55%" stop-color="#080d16" />
+      <stop offset="100%" stop-color="#060910" />
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111a2b" />
+      <stop offset="100%" stop-color="#0c1320" />
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+    <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="55%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+    <linearGradient id="f2Fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="f1Fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="2" y="2" width="1196" height="536" rx="18" fill="url(#bgGrad)" stroke="#1f2e45" stroke-width="2" />
+
+  <!-- Top Header Bar -->
+  <rect x="34" y="28" width="68" height="42" rx="10" fill="url(#badgeGrad)" />
+  <text x="68" y="55" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="800" fill="#03131a">KLC2</text>
+
+  <text x="118" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" fill="#e6edf7">Kiolec Interactive Encoder, Formant Synth &amp; Wire Decoder</text>
+  <text x="118" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#8b9bb4">12-Byte Header + Bijective 6-Bit Subword Packing · 16 kHz Float32 2-Biquad Synth (&lt;= 1 LSB C11 Parity)</text>
+
+  <!-- Live Compression Ratio Telemetry Pill -->
+  <rect x="822" y="31" width="344" height="36" rx="18" fill="#0d2622" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.2" />
+  <circle cx="844" cy="49" r="5" fill="#10b981" />
+  <text x="858" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6ee7b7">18 B KLC2 vs 21,120 B PCM · 1,173x smaller</text>
+
+  <line x1="34" y1="88" x2="1166" y2="88" stroke="#1c293d" stroke-width="1" />
+
+  <!-- LEFT PANEL: ENCODER, FACE EXPRESSIONS & F1/F2 FORMANT TRACE -->
+  <rect x="34" y="106" width="554" height="330" rx="13" fill="url(#panelGrad)" stroke="#1f2c40" stroke-width="1.2" />
+  <text x="54" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#38bdf8">PANEL 01 · VOICE STUDIO &amp; F1/F2 FORMANT OSCILLOSCOPE</text>
+
+  <!-- Utterance Input Preview -->
+  <rect x="54" y="143" width="514" height="44" rx="8" fill="#080d16" stroke="#24344d" stroke-width="1" />
+  <text x="68" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="500" fill="#f1f5f9">&quot;Hey there!&quot;</text>
+  <text x="554" y="170" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#64748b">Voice: Oliver / C4 · Tract 1.00x · 8 / 680 cells</text>
+
+  <!-- Face Expression Pills -->
+  <g transform="translate(54, 199)">
+    <!-- Happy -->
+    <rect x="0" y="0" width="118" height="34" rx="8" fill="#141e30" stroke="#25354f" stroke-width="1" />
+    <text x="14" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#38bdf8">^‿^</text>
+    <text x="48" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">Happy</text>
+
+    <!-- Angry -->
+    <rect x="126" y="0" width="118" height="34" rx="8" fill="#141e30" stroke="#25354f" stroke-width="1" />
+    <text x="140" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#f87171">&gt;_&lt;</text>
+    <text x="174" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">Angry</text>
+
+    <!-- Curious (Active) -->
+    <rect x="252" y="0" width="124" height="34" rx="8" fill="#0d2924" stroke="#10b981" stroke-width="1.5" />
+    <text x="265" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#34d399">◔_◔</text>
+    <text x="299" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#ecfdf5">Curious</text>
+
+    <!-- Inner Murmur -->
+    <rect x="384" y="0" width="130" height="34" rx="8" fill="#1a1630" stroke="#7c3aed" stroke-opacity="0.65" stroke-width="1" />
+    <text x="396" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c084fc">⋯_⋯</text>
+    <text x="428" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#e9d5ff">Inner Murmur</text>
+  </g>
+
+  <!-- F1 / F2 Formant & Waveform Scope Canvas -->
+  <rect x="54" y="246" width="514" height="172" rx="10" fill="#060a11" stroke="#1e2c42" stroke-width="1" />
+
+  <!-- Scope Grid Lines -->
+  <g stroke="#162235" stroke-width="1">
+    <line x1="54" y1="289" x2="568" y2="289" />
+    <line x1="54" y1="332" x2="568" y2="332" />
+    <line x1="54" y1="375" x2="568" y2="375" />
+    <line x1="156" y1="246" x2="156" y2="418" />
+    <line x1="259" y1="246" x2="259" y2="418" />
+    <line x1="362" y1="246" x2="362" y2="418" />
+    <line x1="465" y1="246" x2="465" y2="418" />
+  </g>
+
+  <!-- Subtle Waveform Bars -->
+  <g stroke="#1e3a34" stroke-width="3" stroke-linecap="round">
+    <line x1="78" y1="328" x2="78" y2="336" />
+    <line x1="94" y1="316" x2="94" y2="348" />
+    <line x1="110" y1="294" x2="110" y2="370" />
+    <line x1="126" y1="282" x2="126" y2="382" />
+    <line x1="142" y1="286" x2="142" y2="378" />
+    <line x1="158" y1="292" x2="158" y2="372" />
+    <line x1="174" y1="278" x2="174" y2="386" />
+    <line x1="190" y1="288" x2="190" y2="376" />
+    <line x1="206" y1="305" x2="206" y2="359" />
+    <line x1="222" y1="324" x2="222" y2="340" />
+    <line x1="238" y1="329" x2="238" y2="335" />
+    <line x1="254" y1="308" x2="254" y2="356" />
+    <line x1="270" y1="290" x2="270" y2="374" />
+    <line x1="286" y1="284" x2="286" y2="380" />
+    <line x1="302" y1="314" x2="302" y2="350" />
+    <line x1="318" y1="328" x2="318" y2="336" />
+    <line x1="334" y1="330" x2="334" y2="334" />
+    <line x1="350" y1="328" x2="350" y2="336" />
+    <line x1="366" y1="296" x2="366" y2="368" />
+    <line x1="382" y1="274" x2="382" y2="390" />
+    <line x1="398" y1="268" x2="398" y2="396" />
+    <line x1="414" y1="272" x2="414" y2="392" />
+    <line x1="430" y1="280" x2="430" y2="384" />
+    <line x1="446" y1="295" x2="446" y2="369" />
+    <line x1="462" y1="312" x2="462" y2="352" />
+    <line x1="478" y1="325" x2="478" y2="339" />
+    <line x1="494" y1="330" x2="494" y2="334" />
+  </g>
+
+  <!-- F2 Upper Formant Trace (Cyan: /h/ 1350 -> /e/ 1840 -> /i/ 2250 -> space -> /@/ 1500 -> pause -> /@/ 1500 + curious bend) -->
+  <path d="M 68 318 C 98 314, 118 292, 148 286 C 175 280, 192 266, 216 268 C 236 270, 246 306, 276 302 C 304 298, 325 316, 355 312 C 382 308, 412 276, 452 264 C 482 256, 514 288, 552 304 L 552 418 L 68 418 Z" fill="url(#f2Fill)" />
+  <path d="M 68 318 C 98 314, 118 292, 148 286 C 175 280, 192 266, 216 268 C 236 270, 246 306, 276 302 C 304 298, 325 316, 355 312 C 382 308, 412 276, 452 264 C 482 256, 514 288, 552 304" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" />
+
+  <!-- F1 Lower Formant Trace (Emerald: /h/ 660 -> /e/ 530 -> /i/ 290 -> /@/ 500 -> /@/ 500) -->
+  <path d="M 68 352 C 98 350, 122 358, 152 362 C 178 366, 196 386, 220 384 C 242 382, 256 364, 286 364 C 318 364, 342 374, 368 366 C 398 358, 430 354, 466 358 C 496 362, 524 378, 552 386 L 552 418 L 68 418 Z" fill="url(#f1Fill)" />
+  <path d="M 68 352 C 98 350, 122 358, 152 362 C 178 366, 196 386, 220 384 C 242 382, 256 364, 286 364 C 318 364, 342 374, 368 366 C 398 358, 430 354, 466 358 C 496 362, 524 378, 552 386" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" />
+
+  <!-- Scope Labels -->
+  <text x="68" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#38bdf8">F2 Resonator (850–2250 Hz)</text>
+  <text x="262" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#10b981">F1 Resonator (280–730 Hz)</text>
+  <text x="554" y="264" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f59e0b">660 ms · 10,560 samples</text>
+
+  <text x="135" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8">P2 /e/ + /i/ (&quot;Hey&quot;)</text>
+  <text x="270" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8">P2 /@/ (&quot;the&quot; +94ms ask)</text>
+  <text x="424" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#fcd34d">P3 /@/ (&quot;re!&quot; +49 bend)</text>
+
+  <!-- RIGHT PANEL: ACTUAL 12-BYTE HEADER + 6-BIT HEX PACKET DECODER -->
+  <rect x="612" y="106" width="554" height="330" rx="13" fill="url(#panelGrad)" stroke="#1f2c40" stroke-width="1.2" />
+  <text x="632" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#f59e0b">PANEL 02 · LIVE KLC2 PACKET DECODER (18 BYTES TOTAL)</text>
+  <rect x="1048" y="116" width="98" height="22" rx="11" fill="#0d2924" stroke="#10b981" stroke-width="1" />
+  <text x="1097" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">VALID KLC2</text>
+
+  <!-- Raw Hex Strip -->
+  <rect x="632" y="143" width="514" height="54" rx="8" fill="#080d16" stroke="#24344d" stroke-width="1" />
+  <text x="646" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">12-BYTE HEADER [0..11]                           6-BIT PACKED CELLS [12..17]</text>
+  <text x="646" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#fbbf24">4b 4c 43 32  20  64  2e  46  08 00  40  40</text>
+  <text x="1008" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#34d399">f1 e0 57 d0 57 78</text>
+
+  <!-- 12-Byte Header Mini Cards -->
+  <g transform="translate(632, 209)">
+    <rect x="0" y="0" width="122" height="52" rx="7" fill="#131d2e" stroke="#22324a" />
+    <text x="10" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#f59e0b">[0..4] magic/ver</text>
+    <text x="10" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0">&quot;KLC2&quot; · v2</text>
+    <text x="10" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#94a3b8">flags: 0x00</text>
+
+    <rect x="130" y="0" width="123" height="52" rx="7" fill="#131d2e" stroke="#22324a" />
+    <text x="140" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#f59e0b">[5..6] pitch/rate</text>
+    <text x="140" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0">C#4 · 277 Hz</text>
+    <text x="140" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#94a3b8">tempo: 0.72x (46)</text>
+
+    <rect x="261" y="0" width="122" height="52" rx="7" fill="#131d2e" stroke="#22324a" />
+    <text x="271" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#f59e0b">[7..9] tilt/cells</text>
+    <text x="271" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0">8 cells (6 B)</text>
+    <text x="271" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#94a3b8">F2 tilt: 54.7%</text>
+
+    <rect x="391" y="0" width="123" height="52" rx="7" fill="#131d2e" stroke="#22324a" />
+    <text x="401" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#f59e0b">[10..11] affect</text>
+    <text x="401" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6ee7b7">curious (0x40)</text>
+    <text x="401" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#94a3b8">tract: 1.00x (64)</text>
+  </g>
+
+  <!-- 6-Bit Cell Breakdown Strip -->
+  <rect x="632" y="273" width="514" height="145" rx="9" fill="#080d16" stroke="#1e2c42" stroke-width="1" />
+  <text x="646" y="293" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#94a3b8">LOSSLESS 6-BIT SUBWORD CELLS (MSB-FIRST) -&gt; &quot;Hey there!&quot;</text>
+
+  <!-- 8 Cell Chips -->
+  <g transform="translate(646, 306)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="0" y="0" width="114" height="46" rx="6" fill="#111a2b" stroke="#24354f" />
+    <text x="8" y="17" font-size="10" fill="#64748b">#0 cell 60 (7:4)</text>
+    <text x="8" y="35" font-size="12" font-weight="700" fill="#38bdf8">&lt;SHIFT_UP&gt;</text>
+
+    <rect x="122" y="0" width="114" height="46" rx="6" fill="#111a2b" stroke="#24354f" />
+    <text x="130" y="17" font-size="10" fill="#64748b">#1 cell 30 (3:6)</text>
+    <text x="130" y="35" font-size="12" font-weight="700" fill="#a7f3d0">&apos;H&apos; · CON 39ms</text>
+
+    <rect x="244" y="0" width="114" height="46" rx="6" fill="#111a2b" stroke="#24354f" />
+    <text x="252" y="17" font-size="10" fill="#64748b">#2 cell 01 (0:1)</text>
+    <text x="252" y="35" font-size="12" font-weight="700" fill="#a7f3d0">&quot;e&quot; · P2 /e/</text>
+
+    <rect x="366" y="0" width="120" height="46" rx="6" fill="#111a2b" stroke="#24354f" />
+    <text x="374" y="17" font-size="10" fill="#64748b">#3 cell 23 (2:7)</text>
+    <text x="374" y="35" font-size="12" font-weight="700" fill="#a7f3d0">&quot;y&quot; · P2 /i/</text>
+
+    <rect x="0" y="54" width="114" height="46" rx="6" fill="#111a2b" stroke="#24354f" />
+    <text x="8" y="71" font-size="10" fill="#64748b">#4 cell 52 (6:4)</text>
+    <text x="8" y="89" font-size="12" font-weight="700" fill="#cbd5e1">&apos; &apos; · SGN 25ms</text>
+
+    <rect x="122" y="54" width="114" height="46" rx="6" fill="#0d2622" stroke="#10b981" stroke-opacity="0.6" />
+    <text x="130" y="71" font-size="10" fill="#6ee7b7">#5 cell 05 (0:5)</text>
+    <text x="130" y="89" font-size="12" font-weight="700" fill="#ecfdf5">&quot;the&quot; · 3-gram</text>
+
+    <rect x="244" y="54" width="114" height="46" rx="6" fill="#0d2622" stroke="#10b981" stroke-opacity="0.6" />
+    <text x="252" y="71" font-size="10" fill="#6ee7b7">#6 cell 29 (3:5)</text>
+    <text x="252" y="89" font-size="12" font-weight="700" fill="#ecfdf5">&quot;re&quot; · 2-gram</text>
+
+    <rect x="366" y="54" width="120" height="46" rx="6" fill="#111a2b" stroke="#24354f" />
+    <text x="374" y="71" font-size="10" fill="#64748b">#7 cell 56 (7:0)</text>
+    <text x="374" y="89" font-size="12" font-weight="700" fill="#fbbf24">&quot;!&quot; · BRK 53ms</text>
+  </g>
+
+  <!-- BOTTOM CTA BAR -->
+  <rect x="34" y="454" width="1132" height="60" rx="13" fill="#0e1726" stroke="#23354f" stroke-width="1.2" />
+  <rect x="330" y="462" width="540" height="44" rx="10" fill="url(#ctaGrad)" />
+  <text x="600" y="490" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="800" fill="#031317">▶  Open Live Kiolec Encoder &amp; Decoder Studio</text>
+
+  <text x="56" y="489" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b9bb4">Zero backend · Pure TypeScript Web Audio</text>
+  <text x="1144" y="489" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#38bdf8">greg-aster.github.io/kiolec →</text>
+</svg>
