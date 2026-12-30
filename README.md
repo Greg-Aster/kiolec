@@ -8,9 +8,9 @@ Kiolec packs text and facial expression into a small binary packet—usually **2
 
 On the robot, outward conversation stays in plain English while internal thoughts drop into quiet, face-coupled Kiolec murmurs.
 
-[![Watch physical Ainekio V2 speaking Kiolec on the floor](./docs/v2-kiolec-floor-test-poster.webp)](https://greg-aster.github.io/kiolec/v2-kiolec-floor-test.mp4)
+[![Watch physical Ainekio V2 speaking Kiolec on the floor](./docs/v2-kiolec-floor-test-poster.webp)](https://ainek.io/gallery/v2-kiolec-floor-test.mp4)
 
-*Physical Ainekio V2 waking up on the floor and speaking `KLC2` through its onboard `ESP32-P4` speaker—two quiet `[thinking]` murmurs around an outward greeting (`268 bytes` total across all three sentences). [Watch the 27-second MP4](https://greg-aster.github.io/kiolec/v2-kiolec-floor-test.mp4).*
+*Physical Ainekio V2 waking up on the floor and speaking `KLC2` through its onboard `ESP32-P4` speaker—two quiet `[thinking]` murmurs around an outward greeting (`268 bytes` total across all three sentences). [Watch the 27-second MP4](https://ainek.io/gallery/v2-kiolec-floor-test.mp4).*
 
 ## Links
 
